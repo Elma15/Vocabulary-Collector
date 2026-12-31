@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Vocabulary Collector</title>
+    <link rel="icon" href="icons/48.png" />
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <header class="top">
+      <p class="name">Vocabulary Collector</p>
+      <nav aria-label="Sections">
+        <a href="#words">Words</a>
+        <a href="#flashcards">Flashcards</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#settings">Settings</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="view-words" hidden>
+        <div class="heading">
+          <h1 id="words-title">My words</h1>
+          <button id="export" class="button">Export as CSV</button>
+        </div>
+        <div id="words-tools" class="tools">
+          <input
+            id="filter"
+            type="search"
+            placeholder="Find a saved word"
+            aria-label="Find a saved word"
+          />
+          <select id="sort" aria-label="Sort by">
+            <option value="new">Newest first</option>
+            <option value="az">A to Z</option>
+            <option value="weak">Least learned first</option>
+          </select>
+        </div>
+        <div class="dictionary">
+          <ul id="word-list"></ul>
+          <div
+            id="thumb-index"
+            role="group"
+            aria-label="Filter by first letter"
+          ></div>
+        </div>
+        <div id="words-empty" class="empty"></div>
+      </section>
+
+      <section id="view-flashcards" hidden>
+        <div class="heading">
+          <h1>Flashcards</h1>
+          <label class="inline"
+            >Show first
+            <select id="front">
+              <option value="word">the word</option>
+              <option value="meaning">the meaning</option>
+            </select>
+          </label>
+        </div>
+        <div id="flashcards"></div>
+      </section>
+
+      <section id="view-quiz" hidden>
+        <div class="heading"><h1>Quiz</h1></div>
+        <div id="quiz"></div>
+      </section>
+
+      <section id="view-settings" hidden>
+        <div class="heading"><h1>Settings</h1></div>
+        <form id="settings">
+          <label class="field"
+            >I look up words written in
+            <select id="source"></select>
+          </label>
+          <p class="quiet">Definitions are always in English.</p>
+          <label class="check"
+            ><input id="show-button" type="checkbox" /> Show the “Look up”
+            button when I select a word</label
+          >
+          <p class="quiet">
+            With this off, right-click a selected word and choose “Look up”.
+          </p>
+        </form>
+      </section>
+    </main>
+    <div id="toast" role="status" hidden>
+      <span></span><button type="button">Undo</button>
+    </div>
+    <script src="card.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
