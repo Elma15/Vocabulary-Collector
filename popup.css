@@ -1,0 +1,30 @@
+body {
+  width: 380px;
+  max-width: 100%;
+  padding: 14px;
+}
+form {
+  display: flex;
+  gap: 8px;
+}
+form input {
+  flex: 1;
+  min-width: 0;
+}
+#card {
+  margin-top: 12px;
+}
+#hint {
+  margin-top: 12px;
+}
+footer {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+footer .button {
+  flex: 1;
+  padding-inline: 6px;
+  text-align: center;
+  white-space: nowrap;
+}
