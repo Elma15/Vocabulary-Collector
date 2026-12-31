@@ -1,4 +1,3 @@
-import { LANGUAGES } from "./lib/languages.js";
 import {
   MIN_QUIZ_WORDS,
   TOP_LEVEL,
@@ -12,9 +11,7 @@ import {
 } from "./lib/practice.js";
 import { linkToWord, siteName } from "./lib/source.js";
 import {
-  getSettings,
   getWords,
-  saveSettings,
   updateWords,
 } from "./lib/storage.js";
 
@@ -591,30 +588,6 @@ function nextQuestion() {
   renderQuiz();
 }
 
-/* ---------- Settings ---------- */
-
-async function renderSettings() {
-  const settings = await getSettings();
-  $("source").replaceChildren(
-    ...LANGUAGES.map(([code, name]) =>
-      el("option", {
-        value: code,
-        textContent: name,
-        selected: code === settings.sourceLang,
-      }),
-    ),
-  );
-  $("show-button").checked = settings.showButton;
-}
-
-$("settings").addEventListener("change", () =>
-  saveSettings({
-    sourceLang: $("source").value,
-    showButton: $("show-button").checked,
-  }),
-);
-$("settings").addEventListener("submit", (event) => event.preventDefault());
-
 /* ---------- Shared ---------- */
 
 function emptyNote(...lines) {
@@ -629,7 +602,6 @@ const VIEWS = {
   words: renderWords,
   flashcards: () => startFlashcards(),
   quiz: startQuiz,
-  settings: renderSettings,
 };
 const currentView = () =>
   Object.hasOwn(VIEWS, location.hash.slice(1))

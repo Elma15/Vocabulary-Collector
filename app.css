@@ -353,33 +353,6 @@ details .part {
   margin-bottom: 6px;
 }
 
-/* Settings */
-#settings {
-  max-width: 640px;
-}
-.field {
-  font-weight: 600;
-}
-.field select {
-  margin-left: 8px;
-  font-weight: 400;
-}
-#settings > p {
-  margin-top: 4px;
-}
-input[type="checkbox"] {
-  accent-color: var(--blue);
-  width: 16px;
-  height: 16px;
-  margin: 0 6px 0 0;
-  vertical-align: -2px;
-}
-.check {
-  display: block;
-  margin-top: 26px;
-  font-weight: 600;
-}
-
 #toast {
   position: fixed;
   left: 50%;
