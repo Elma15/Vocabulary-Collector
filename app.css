@@ -1,0 +1,445 @@
+.top,
+main {
+  width: min(880px, 100% - 40px);
+  margin-inline: auto;
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding: 22px 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.name {
+  font: 600 19px/1.3 var(--serif);
+}
+nav {
+  display: flex;
+  gap: 22px;
+}
+nav a {
+  padding: 8px 0;
+  color: var(--soft);
+  text-decoration: none;
+  border-bottom: 4px solid transparent;
+  margin-bottom: -1px;
+}
+nav a:hover {
+  color: var(--ink);
+}
+nav a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+  border-color: var(--marker);
+}
+
+main {
+  padding: 32px 0 80px;
+}
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+h1 {
+  font: 600 32px/1.2 var(--serif);
+}
+.inline {
+  color: var(--soft);
+}
+.inline select {
+  margin-left: 6px;
+  color: var(--ink);
+}
+.tools {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.tools input {
+  flex: 1;
+  min-width: 0;
+}
+.empty {
+  max-width: 60ch;
+}
+.empty .button {
+  margin-top: 16px;
+}
+.empty p + p {
+  margin-top: 8px;
+}
+
+/* Word list, laid out like a dictionary page with a thumb index on its edge */
+.dictionary {
+  display: flex;
+  align-items: flex-start;
+}
+#word-list {
+  flex: 1;
+  min-width: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  min-height: 160px;
+}
+#word-list > li {
+  padding: 16px 0;
+}
+#word-list > li + li {
+  border-top: 1px solid var(--line);
+}
+#word-list .none {
+  padding: 24px 0;
+  color: var(--soft);
+}
+
+.entry-head {
+  display: flex;
+  align-items: center;
+  gap: 4px 12px;
+}
+.entry-title {
+  flex: 1;
+  min-width: 0;
+}
+/* The highlighter covers more of the word as it is learned. */
+.marked {
+  --learned: 0;
+  padding: 0 3px;
+  margin-left: -3px;
+  overflow-wrap: anywhere;
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 70% /
+    calc(var(--learned) * 100%) 62%;
+}
+.entry-title .marked {
+  font: 600 23px/1.3 var(--serif);
+}
+.phonetic {
+  margin-left: 8px;
+  color: var(--soft);
+}
+.source {
+  margin-left: 12px;
+  color: var(--soft);
+  font-size: 13.5px;
+}
+.flashcard .source {
+  margin: 0;
+  font-size: 15px;
+}
+.level {
+  color: var(--soft);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  border-radius: 3px;
+  color: var(--soft);
+}
+.icon:hover {
+  background: var(--page);
+  color: var(--ink);
+}
+.icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.meanings {
+  max-width: 68ch;
+}
+.part {
+  font-style: italic;
+  color: var(--soft);
+}
+details {
+  margin-top: 6px;
+}
+summary {
+  color: var(--blue);
+  cursor: pointer;
+  width: fit-content;
+}
+details ol {
+  margin: 2px 0 10px;
+  padding-left: 22px;
+}
+details .part {
+  margin-top: 10px;
+}
+.example {
+  display: block;
+  color: var(--soft);
+}
+.found {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+#thumb-index {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 12px;
+  padding-top: 8px;
+}
+#thumb-index button {
+  width: 28px;
+  height: 21px;
+  padding: 0;
+  line-height: 1;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--ink);
+  color: var(--paper);
+  border: 0;
+  border-bottom: 1px solid var(--page);
+  border-radius: 0 10px 10px 0;
+}
+#thumb-index button:disabled {
+  opacity: 0.22;
+}
+#thumb-index button[aria-pressed="true"] {
+  width: 36px;
+  background: var(--marker);
+  color: var(--ink);
+}
+
+/* Flashcards */
+.progress {
+  color: var(--soft);
+  margin-bottom: 12px;
+}
+.flashcard {
+  width: 100%;
+  min-height: 300px;
+  padding: 36px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+}
+.flashcard > * {
+  max-width: 62ch;
+}
+.flashcard .big {
+  font: 600 44px/1.2 var(--serif);
+  overflow-wrap: anywhere;
+}
+.flashcard .big .marked {
+  font: inherit;
+}
+.flashcard .answer {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  width: 100%;
+}
+.flashcard p + p {
+  margin-top: 8px;
+}
+.flashcard .prompt {
+  font-size: 19px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.actions .button {
+  min-width: 130px;
+  padding-block: 11px;
+}
+.keys {
+  color: var(--soft);
+  font-size: 13px;
+  margin-left: 6px;
+}
+@media (hover: none) {
+  .keys {
+    display: none;
+  }
+}
+
+/* Quiz */
+.ask {
+  font-weight: 600;
+}
+.question {
+  font: 600 27px/1.35 var(--serif);
+  margin: 6px 0 22px;
+  max-width: 34em;
+  overflow-wrap: anywhere;
+}
+.question.long {
+  font: 400 20px/1.5 var(--serif);
+}
+.choices {
+  display: grid;
+  gap: 8px;
+}
+.choice {
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  text-align: left;
+  padding: 13px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.choice:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+.choice:disabled {
+  opacity: 1;
+  color: var(--soft);
+}
+.choice b {
+  white-space: nowrap;
+}
+.choice.right {
+  border-color: var(--right);
+  color: var(--ink);
+  box-shadow: inset 5px 0 var(--right);
+}
+.choice.right b {
+  color: var(--right);
+}
+.choice.wrong {
+  border-color: var(--wrong);
+  color: var(--ink);
+  box-shadow: inset 5px 0 var(--wrong);
+}
+.choice.wrong b {
+  color: var(--wrong);
+}
+.score {
+  font: 600 27px/1.35 var(--serif);
+}
+.missed {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  max-width: 68ch;
+}
+.missed li {
+  margin-bottom: 6px;
+}
+
+/* Settings */
+#settings {
+  max-width: 640px;
+}
+.field {
+  font-weight: 600;
+}
+.field select {
+  margin-left: 8px;
+  font-weight: 400;
+}
+#settings > p {
+  margin-top: 4px;
+}
+input[type="checkbox"] {
+  accent-color: var(--blue);
+  width: 16px;
+  height: 16px;
+  margin: 0 6px 0 0;
+  vertical-align: -2px;
+}
+.check {
+  display: block;
+  margin-top: 26px;
+  font-weight: 600;
+}
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 10px 12px 10px 18px;
+  max-width: calc(100% - 32px);
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 4px;
+}
+#toast button {
+  background: none;
+  border: 0;
+  font-weight: 600;
+  text-decoration: underline;
+  padding: 4px 8px;
+}
+
+@media (max-width: 600px) {
+  nav {
+    gap: 16px;
+  }
+  .dictionary {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  #word-list {
+    padding-inline: 16px;
+  }
+  .level {
+    display: none;
+  }
+  #thumb-index {
+    flex-direction: row;
+    overflow-x: auto;
+    position: static;
+    padding: 0;
+  }
+  #thumb-index button {
+    flex: 1 0 28px;
+    height: 32px;
+    border: 0;
+    border-right: 1px solid var(--page);
+    border-radius: 8px 8px 0 0;
+  }
+  #thumb-index button[aria-pressed="true"] {
+    width: auto;
+  }
+  .flashcard {
+    padding: 24px 20px;
+    min-height: 260px;
+  }
+  .flashcard .big {
+    font-size: 34px;
+  }
+  .actions .button {
+    flex: 1;
+  }
+}
